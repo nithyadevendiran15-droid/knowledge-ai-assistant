@@ -1,0 +1,18 @@
+# Python environments
+venv/
+.venv/
+.venv-1/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Generated ChromaDB
+vector_db/
+
+# PDF documents
+data/*
+!data/.gitkeep

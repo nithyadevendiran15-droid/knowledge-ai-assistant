@@ -1,0 +1,38 @@
+
+[
+  {
+    "question": "What are the main rules employees must follow under the Code of Conduct?",
+    "expected_answer": "",
+    "source_file": "Code of Conduct"
+  },
+  {
+    "question": "What does the Equal Employment policy state about fair treatment of employees?",
+    "expected_answer": "",
+    "source_file": "Equal Employment"
+  },
+  {
+    "question": "What behaviour is prohibited under the Anti-Harassment policy?",
+    "expected_answer": "",
+    "source_file": "Anti-Harassment"
+  },
+  {
+    "question": "What is the recruitment process followed by the organization?",
+    "expected_answer": "",
+    "source_file": "Recruitment"
+  },
+  {
+    "question": "What steps are included in the employee onboarding process?",
+    "expected_answer": "",
+    "source_file": "Employee Onboarding"
+  },
+  {
+    "question": "What are the conditions and duration of the probation period?",
+    "expected_answer": "",
+    "source_file": "Probation"
+  },
+  {
+    "question": "What are the standard working hours for employees?",
+    "expected_answer": "",
+    "source_file": "Working Hours"
+  }
+]
