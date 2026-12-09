@@ -1,0 +1,15 @@
+[Unit]
+Description=Knowledge AI Assistant API
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/knowledge-ai-assistant
+EnvironmentFile=/opt/knowledge-ai-assistant/.env
+ExecStart=/opt/knowledge-ai-assistant/.venv/bin/uvicorn api.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
