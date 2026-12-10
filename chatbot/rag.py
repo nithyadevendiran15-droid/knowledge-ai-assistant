@@ -17,10 +17,14 @@ EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "nomic-embed-text")
 CHAT_MODEL = os.getenv("CHAT_MODEL", "qwen2.5:3b")
 TOP_K = int(os.getenv("TOP_K", "4"))
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-
+OLLAMA_PROXY_TOKEN = os.getenv("OLLAMA_PROXY_TOKEN")
+AUTH_HEADERS = {
+    "Authorization": f"Bearer {OLLAMA_PROXY_TOKEN}"
+}
 embeddings = OllamaEmbeddings(
     model=EMBEDDING_MODEL,
-    base_url=OLLAMA_BASE_URL
+    base_url=OLLAMA_BASE_URL,
+    client_kwargs={"headers": AUTH_HEADERS}
 )
 
 vector_store = Chroma(
@@ -32,7 +36,8 @@ vector_store = Chroma(
 llm = ChatOllama(
     model=CHAT_MODEL,
     temperature=0,
-    base_url=OLLAMA_BASE_URL
+    base_url=OLLAMA_BASE_URL,
+    client_kwargs={"headers": AUTH_HEADERS}
 )
 
 PROMPT = """You are a careful Knowledge AI Assistant.

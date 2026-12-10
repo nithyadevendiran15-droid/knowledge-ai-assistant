@@ -10,8 +10,6 @@ __pycache__/
 # Secrets
 .env
 
-# Generated ChromaDB
-vector_db/
 
 # PDF documents
 data/*
