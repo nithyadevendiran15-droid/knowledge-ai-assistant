@@ -4,6 +4,7 @@
 Run from the project root: uvicorn api.main:app --reload
 """
 from pathlib import Path
+import logging
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -41,6 +42,7 @@ def chat(request: ChatRequest):
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
     except Exception:
+        logging.exception("Chat request failed")
         raise HTTPException(
             status_code=500,
             detail="Chat request failed. Check server logs."
